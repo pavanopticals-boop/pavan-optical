@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pavanopticals-boop.github.io/pavan-optical/sitemap.xml
