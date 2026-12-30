@@ -1,0 +1,119 @@
+<!doctype html><meta charset="utf-8"><title>Pavan Optical lens order</title>
+<meta name="claude:search" content="Lens order form for Pavan Optical. Pick single vision, KT bifocal or progressive products, enter right and left eye powers and pairs, choose transport and send the order on WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--bg:#faf7f2;--card:#fffdf9;--ink:#302326;--line:#dfd2c8;--acc:#641b2b;--gold:#c6a15b;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:560px;margin:24px auto;padding:20px 16px 32px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(25px,5vw,30px);line-height:1.2;color:var(--acc);margin:4px 0 20px;padding:0 0 13px;border-bottom:2px solid var(--gold);letter-spacing:.1px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--acc);margin:22px 0 10px}
+button,select,input,textarea,.send{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-width:0;transition:background-color .15s,border-color .15s,box-shadow .15s}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.send:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{min-height:48px;padding:10px 8px;font-size:14px;font-weight:600}
+.tabs .on,.send{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:650}
+.tabs .on{box-shadow:inset 0 -3px 0 var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 16px}
+.chips button{width:auto;padding:7px 11px;font-size:12px;font-weight:550;border-radius:8px;background:#fffdf9}
+.chips .on{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 0 0 1px var(--gold)}
+.list{display:grid;gap:7px}
+.list button{text-align:left;margin:0;min-height:44px;font-weight:550;border-left:3px solid var(--gold);background:#fffdf9}
+.list button:active,button:active{background:#f2e9df}
+.pw{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:12px;margin:12px 0;box-shadow:0 3px 12px rgba(65,35,35,.05)}
+.eye{display:grid;grid-template-columns:34px repeat(var(--n),1fr);gap:4px;align-items:center;margin:5px 0;font-size:13px}
+.eye select,.eye input{padding:8px 2px;border-radius:7px}
+.row{display:flex;gap:8px;align-items:center;margin-top:7px}
+label{display:block;margin:10px 0;font-weight:550}
+label input,label textarea,label select{margin-top:5px;font-weight:400}
+.send{display:block;text-align:center;text-decoration:none;margin:12px 0;padding:13px;border-radius:10px;box-shadow:0 3px 8px rgba(100,27,43,.16)}
+#err{color:#a51f2b;font-weight:650}
+#copy,#clear,#more{margin-top:8px}
+@media(max-width:420px){main{margin:8px auto;padding:14px 12px 24px}.tabs{gap:5px}.tabs button{font-size:12px;padding:9px 4px}.chips{gap:6px}.chips button{font-size:11px;padding:7px 9px}}
+</style>
+<main><h1>Pavan Optical order</h1><div id="app"></div></main>
+<script>
+const D={"SINGLE VISION": ["HC SV", "SIGHTX SV", "DIVINE SV", "HMC SV", "BLUECUT SV", "BLUECUT BLUE", "PG HC", "PG HMC", "PG BRC GREEN", "PG BRC BLUE", "POLY HMC GREEN", "POLY BRC GREEN", "POLY BRC BLUE", "POLY DUAL COAT", "PG POLY BRC GREEN", "PG POLY BRC BLUE", "OUSHA HMC SV", "OUSHA PHOTOBROWN", "FAIRY BLUE", "GLAZE", "OUSHA PG HC SV", "OUSHA PG HMC SV", "O2 LENSE", "MARI BLUE", "VECTOR GREEN", "VECTOR BLUE", "DRIVEX SV", "PRIME VISTAAR", "SIGHTX NBS", "1.67", "1.74", "PG DRIVEX SV", "PG DRIVEX ASH", "O2 PG SV", "UNCOATED LENSES", "SPECIAL LENSES", "TINTING LENSE", "POLARISED LENSE", "MIRROR LENSE"], "KT BIFOCAL": ["HC KT", "PG HC KT", "PG HMC KT", "PG BRC KT", "POLY BRC KT", "BRC KT", "BRC BLUE KT"], "PROGRESSIVE": ["HC PROG", "HMC PROG", "PG HC PROG", "PG HMC PROG", "PG BRC BLUE PROG", "PG BRC PROG", "LEVISOR PG BRC PROG", "BRC PROG", "BRC BLUE PROG", "BRC GOLD PROG", "O2 POLY PROG", "POLY BRC PROG", "POLY BRC BLUE PROG", "VERSO ADVANCED"]},T=Object.keys(D),$=s=>document.querySelector(s);
+let S={tab:T[0],open:null,o:[],c:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('so')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('so',JSON.stringify(S))}catch(e){}};
+const F={};
+const g=(t,...p)=>p.forEach(x=>F[x]=t.split(','));
+g('HC,SV','HC SV','SIGHTX SV','DIVINE SV');g('HMC,GREEN','HMC SV');g('BLUECUT,GREEN','BLUECUT SV');g('BLUECUT,BLUE','BLUECUT BLUE');g('PHOTOGREY,HC','PG HC');g('PHOTOGREY,HMC,GREEN','PG HMC');g('BLUECUT,PHOTOGREY,HMC,GREEN','PG BRC GREEN');g('BLUECUT,PHOTOGREY,HMC,BLUE','PG BRC BLUE');
+g('BLUECUT,POLY,HMC,GREEN,1.59','POLY HMC GREEN','POLY BRC GREEN');g('BLUECUT,POLY,BLUE,1.59','POLY BRC BLUE','PG POLY BRC BLUE');g('BLUECUT,POLY,DUAL,1.59','POLY DUAL COAT');g('BLUECUT,POLY,GREEN,1.59','PG POLY BRC GREEN');g('HMC,GREEN,1.56,OUSHA','OUSHA HMC SV');g('OUSHA,PHOTOBROWN,1.56,HC,HMC','OUSHA PHOTOBROWN');
+g('FAIRYBLUE,MARIBLUE,1.56,BLUECUT,BLUE','FAIRY BLUE');g('MARIBLUE,1.56,BLUECUT,BLUE','MARI BLUE');g('GLAZE,1.56,BLUECUT,GREEN','GLAZE');g('OUSHA,PHOTOGREY,PG HC SV','OUSHA PG HC SV');g('OUSHA,PHOTOGREY,PG HMC SV','OUSHA PG HMC SV');g('O2,BLUECUT,DUAL,1.56','O2 LENSE');g('VECTOR,1.56,BLUECUT,GREEN','VECTOR GREEN');g('VECTOR BLUE,1.56,BLUECUT,BLUE','VECTOR BLUE');
+g('DRIVEX,MAGENTA,BLUECUT,BLUE,1.56','DRIVEX SV','PG DRIVEX SV','PG DRIVEX ASH');g('BLUECUT,GREEN,1.56','PRIME VISTAAR');g('HMC,GREEN,1.56,BLUECUT','SIGHTX NBS');g('1.67,BLUECUT,GREEN,DUAL','1.67');g('1.74,BLUECUT,GREEN','1.74');g('O2PG,BLUECUT PG,DUAL','O2 PG SV');g('SINGLEVISION','UNCOATED LENSES');g('TINT,SINGLEVISION,MYOPIA LENSE,HONEYCOMB,BLUECUT','SPECIAL LENSES');g('TINT,SINGLEVISION','TINTING LENSE');
+g('CLEAR','HC KT','HC PROG');g('PHOTOGREY','PG HC KT','PG HC PROG');g('PHOTOGREY HMC GREEN','PG HMC KT','PG HMC PROG');g('PHOTOGREY BLUECUT','PG BRC KT','POLY BRC KT');g('BLUECUT GREEN','BRC KT');g('BLUECUT BLUE','BRC BLUE KT');g('HMC GREEN','HMC PROG');g('PHOTOGREY BLUECUT BLUE','PG BRC BLUE PROG','LEVISOR PG BRC PROG');g('PHOTOGREY BLUECUT GREEN','PG BRC PROG');g('BLUECUT GREEN,OUSHA GREEN,OUSHA BLUE','BRC PROG');g('BLUECUT BLUE,VISTA BLUE','BRC BLUE PROG');g('GOLD BLUECUT','BRC GOLD PROG');g('POLY BLUECUT,1.59,DUAL','O2 POLY PROG');g('POLY BLUECUT,1.59,GREEN','POLY BRC PROG');g('POLY BLUECUT,1.59,BLUE','POLY BRC BLUE PROG');g('CLEAR,HMC GREEN,DRIVEX,MAGENTA,BLUECUT,BLUE,1.56,PG HC,PG HMC,PG DRIVEX,PHOTOGREY','VERSO ADVANCED');
+const tags=p=>F[p]||[],picked=()=>S.f||[];
+const V={'VERSO ADVANCED':{HC:['CLEAR'],HMC:['HMC GREEN'],DRIVEX:['DRIVEX','MAGENTA','BLUECUT','BLUE','1.56'],'PG HC':['PG HC'],'PG HMC':['PG HMC'],'PG DRIVEX':['PG DRIVEX','PHOTOGREY']},'BRC PROG':{BRC:['BLUECUT GREEN'],'OUSHA BRC':['OUSHA GREEN'],'OUSHA CBC':['OUSHA BLUE'],'OUSHA HD':['OUSHA GREEN']},'BRC BLUE PROG':{CBC:['BLUECUT BLUE'],VISTA:['VISTA BLUE']}};
+const has=l=>picked().every(x=>l.includes(x));
+const sets=p=>(V[p]?Object.values(V[p]):[tags(p)]).filter(has);
+const shown=()=>D[S.tab].filter(p=>sets(p).length);
+const group=p=>{const done=v=>S.o.some(o=>o.p===p+' - '+v)?' ✓':'';return `<button data-g="${p}">${p}${Object.keys(V[p]).some(done)?' ✓':''} (choose version)</button>`+(S.x===p?Object.keys(V[p]).filter(v=>has(V[p][v])).map(v=>`<button data-p="${p} - ${v}" style="margin-left:24px;width:calc(100% - 24px)">${v}${done(v)}</button>`).join(''):'')};
+const chips=()=>(picked().length?'<button data-f="">Show all</button>':'')+[...new Set(shown().flatMap(p=>sets(p).flat()))].sort().map(t=>`<button data-f="${t}" class="${picked().includes(t)?'on':''}">${t}</button>`).join('');
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const f=v=>(v>0?'+':'')+(+v).toFixed(2);
+const range=(a,b)=>Array.from({length:(b-a)*4+1},(_,i)=>f(a+i/4));
+const SPH=range(-25,25),CYL=range(-8,8),ADD=['0.00',...range(.75,4)];
+const sel=(k,v,list,n)=>`<select data-k="${k}" aria-label="${n}">${list.map(x=>`<option${x===(v||'0.00')?' selected':''}>${x}</option>`).join('')}</select>`;
+const blank=()=>({R:{},L:{},q:1,t:0});
+const used=e=>e.on!==undefined?e.on:!!(+e.s||+e.c||+e.a);
+function eye(p,n,sv){const e=p[n];return `<div class="eye" style="--n:${sv?2:4}" data-e="${n}"><label style="margin:0;display:flex;gap:2px"><input type="checkbox" data-on aria-label="Order ${n} eye"${used(e)?' checked':''}>${n}</label>${sel('s',e.s,SPH,'SPH')}${sel('c',e.c,CYL,'CYL')}${sv?'':`<input data-k="x" type="number" inputmode="numeric" min="1" max="180" placeholder="Axis" value="${esc(e.x)}">`+sel('a',e.a,ADD,'ADD')}</div>`}
+function draw(){
+ let h;
+ if(S.open===null){
+  h=`<div class="tabs">${T.map(t=>`<button data-tab="${t}" class="${t===S.tab?'on':''}">${t}</button>`).join('')}</div><div class="chips">${chips()}</div><div class="list">${shown().map(p=>{if(V[p])return group(p);const n=S.o.find(o=>o.t===S.tab&&o.p===p);return `<button data-p="${esc(p)}">${esc(p)}${n?' ✓':''}</button>`}).join('')}</div>
+  <h2>Your details</h2>${[['n','Party name'],['m','Phone number']].map(([k,l])=>`<label>${l}<input data-c="${k}" value="${esc(S.c[k])}"></label>`).join('')}
+  <label>Address with PIN code<textarea data-c="d" rows="3">${esc(S.c.d)}</textarea></label>
+  <label>Transport<select data-c="r"><option value="">Choose transport</option>${['DTDC','APSRTC CARGO','ICL','PROFESSIONAL'].map(x=>`<option${S.c.r===x?' selected':''}>${x}</option>`).join('')}</select></label>
+  <p id="err" role="alert"></p><a class="send" id="send" target="_blank" rel="noopener" href="#">Send order on WhatsApp</a><button id="copy">Copy order text</button><button id="clear" style="margin-top:8px">Start a new order</button>`;
+ }else{
+  const o=S.o[S.open],sv=o.t==='SINGLE VISION';
+  h=`<button data-back>‹ Back to products and send</button><h2>${esc(o.p)}</h2><p>A ticked eye is ordered. For a plano (0.00) lens, tick R or L yourself.</p>${o.w.map((p,i)=>`<div class="pw" data-i="${i}"><div class="row"><b style="flex:1">Power ${i+1}</b><button data-del style="width:auto">Remove</button></div><div class="eye" style="--n:${sv?2:4}"><span></span>${(sv?['SPH','CYL']:['SPH','CYL','AXIS','ADD']).map(x=>`<b style="text-align:center">${x}</b>`).join('')}</div>${eye(p,'R',sv)}${eye(p,'L',sv)}<input data-ref maxlength="40" placeholder="Reference / order ID (optional)" aria-label="Reference or order ID, optional" value="${esc(p.ref)}"><div class="row"><span style="flex:1">Pairs</span><button data-q="-0.5" style="width:48px">−</button><b>${p.q}</b><button data-q="0.5" style="width:48px">+</button></div></div>`).join('')}<button id="more">+ Add another power</button><button class="send" data-back>Done</button>`;
+ }
+ $('#app').innerHTML=h;save();
+}
+function build(){
+ const c=S.c,out=[];let tot=0,n=0;
+ for(const o of S.o){const sv=o.t==='SINGLE VISION';let part=[];
+  for(const [i,p] of o.w.entries()){const lines=[];
+   for(const k of ['R','L']){const e=p[k];if(!used(e))continue;const at=`${o.p}, power ${i+1}, ${k} eye: `;
+    const cy=+e.c||0;
+    if(!sv&&!+e.a)return{err:at+'choose ADD'};
+    if(!sv&&cy&&!(Number.isInteger(+e.x)&&e.x>=1&&e.x<=180))return{err:at+'enter axis from 1 to 180'};
+    lines.push(`${k} ${+e.s?e.s:'0.00'}${cy?' / '+e.c+(sv?'':' x '+e.x):' sph'}${sv?'':' Add '+e.a}`)}
+   if(lines.length){const ref=(p.ref||'').replace(/\*/g,'').trim();part.push(`${++n}) ${ref?'Ref: '+ref+'\n   ':''}${lines.join('\n   ')}\n   Qty: ${p.q} pair`);tot+=p.q}}
+  if(part.length)out.push(`*${o.p}* (${o.t})\n${part.join('\n')}`)}
+ if(!n)return{err:'Choose a product and enter at least one power.'};
+ if(!c.n||!c.m||!c.d||!c.r)return{err:'Fill party name, phone, address and transport.'};
+ const d=new Date(),z=x=>String(x).padStart(2,'0');
+ return{text:`*NEW ORDER*\nDate: ${z(d.getDate())}-${z(d.getMonth()+1)}-${d.getFullYear()}\nParty: ${c.n}\nPhone: ${c.m}\nAddress: ${c.d.trim().replace(/\n+/g,' | ')}\nTransport: ${c.r}\n\n${out.join('\n\n')}\n\nTotal: ${tot} pair`};
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button,a');if(!b)return;const d=b.dataset,o=S.o[S.open];
+ if(b.id==='send'||b.id==='copy'){const r=build();$('#err').textContent=r.err||'';
+  if(r.err){ev.preventDefault();return}
+  if(b.id==='send')b.href='https://wa.me/917702305694?text='+encodeURIComponent(r.text);
+  else{const fail=()=>$('#err').textContent='Copy failed. Use the send button.';try{navigator.clipboard.writeText(r.text).then(()=>b.textContent='Copied',fail)}catch(e){fail()}}
+  return}
+ if('f' in d)S.f=!d.f?[]:picked().includes(d.f)?picked().filter(x=>x!==d.f):[...picked(),d.f];
+ else if(d.tab){S.tab=d.tab;S.f=[]}
+ else if(d.g)S.x=S.x===d.g?null:d.g;
+ else if(d.p){let i=S.o.findIndex(x=>x.t===S.tab&&x.p===d.p);if(i<0)i=S.o.push({t:S.tab,p:d.p,w:[blank()]})-1;S.open=i;scrollTo(0,0)}
+ else if('back' in d)S.open=null;
+ else if(b.id==='more')o.w.push(blank());
+ else if('del' in d){o.w.splice(b.closest('.pw').dataset.i,1);if(!o.w.length)o.w=[blank()]}
+ else if(d.q){const p=o.w[b.closest('.pw').dataset.i];p.q=Math.max(.5,p.q+ +d.q);p.t=1}
+ else if(b.id==='clear'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to clear powers';return}S.o=[]}
+ else return;
+ draw()});
+document.addEventListener('input',ev=>{const x=ev.target,d=x.dataset;
+ if('ref' in d)S.o[S.open].w[x.closest('.pw').dataset.i].ref=x.value;
+ else if(d.c)S.c[d.c]=x.value;
+ else if(d.k||'on' in d){const p=S.o[S.open].w[x.closest('.pw').dataset.i];const e=p[x.closest('.eye').dataset.e];if(d.k){e[d.k]=x.value;if(e.on===false)delete e.on;x.closest('.eye').querySelector('[data-on]').checked=used(e)}else e.on=x.checked;
+  if(!p.t){p.q=used(p.R)&&used(p.L)?1:used(p.R)||used(p.L)?.5:1;x.closest('.pw').querySelector('[data-q="-0.5"]').nextElementSibling.textContent=p.q}}
+ save()});
+if(S.o.some(o=>V[o.p])){S.o=S.o.filter(o=>!V[o.p]);S.open=null}
+draw();
+</script>
