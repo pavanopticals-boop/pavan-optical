@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pavan Opticals Lens Finder</title>
+<meta name="claude:search" content="A spectacle lens finder for Pavan Opticals. Enter eye power and needs to see matching lenses, delivery time and retail price, then send an enquiry on WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf8f6;--card:#fff;--ink:#27141a;--mut:#75636a;--line:#e3d6d9;--brand:#3b0816;--on:#fff;--gold:#8a6410}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#170b0f;--card:#241318;--ink:#f5ebed;--mut:#bda9af;--line:#43282f;--brand:#e8b6c2;--on:#2a0610;--gold:#e0b54f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#170b0f;--card:#241318;--ink:#f5ebed;--mut:#bda9af;--line:#43282f;--brand:#e8b6c2;--on:#2a0610;--gold:#e0b54f}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Mukta,system-ui,sans-serif}main{max-width:620px;margin:auto;padding:20px 16px 48px}
+h1{margin:0;color:var(--brand);font-size:2rem;font-weight:800}h2{font-size:1.15rem;margin:24px 0 8px}p{margin:4px 0;color:var(--mut)}
+.g{display:grid;grid-template-columns:52px repeat(3,1fr);gap:8px;align-items:center;margin-bottom:8px}
+select,input,button,.wa{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px;width:100%;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{width:auto;border-radius:99px}.chips button[aria-pressed=true],.go{background:var(--brand);color:var(--on);border-color:var(--brand)}
+.go{margin-top:20px;font-weight:600}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}article b{font-size:1.1rem}
+.tag{color:var(--gold);font-weight:600}.row{display:flex;gap:8px;margin-top:10px}.wa{text-align:center;text-decoration:none;background:var(--brand);color:var(--on)}
+:focus-visible{outline:3px solid var(--gold)}
+</style></head><body><main>
+<h1>Find your lens</h1><p>Pavan Opticals, Vijayawada. Enter the power from your prescription.</p>
+<h2>Your power</h2><div class="g"><span></span><span>SPH</span><span>CYL</span><span>Axis</span></div>
+<div class="g"><span>Right</span><select id="rs" aria-label="Right SPH"></select><select id="rc" aria-label="Right CYL"></select><input id="ra" inputmode="numeric" aria-label="Right axis" placeholder="0–180"></div>
+<div class="g"><span>Left</span><select id="ls" aria-label="Left SPH"></select><select id="lc" aria-label="Left CYL"></select><input id="la" inputmode="numeric" aria-label="Left axis" placeholder="0–180"></div>
+<div class="g"><span>ADD</span><select id="add" aria-label="Reading addition"></select><span>Age</span><input id="age" inputmode="numeric" aria-label="Age"></div>
+<h2>Lens type</h2><div class="chips" id="type"></div>
+<h2>What do you need?</h2><div class="chips" id="need"></div>
+<button class="go" id="go">Show lenses</button>
+<div id="out" aria-live="polite"></div>
+</main><script>
+const STOCK=[["Hard coat","sv",0,"",[[-6.0,-2.0],[-8.0,-2.0],[-10.0,-2.0],[-12.0,-2.0],[-14.0,-2.0],[-16.0,-2.0],[-18.0,-2.0],[-20.0,-2.0],[-25.0,0],[-22.0,0],[-23.0,0],[-24.0,0],[-6.0,-4.0],[-8.0,-4.0],[-10.0,-4.0],[-12.0,-4.0],[-14.0,-4.0],[-16.0,-4.0],[-18.0,-4.0],[-20.0,-4.0],[-6.0,-6.0],[-8.0,-6.0],[-10.0,-6.0],[2.0,0],[0,2.0],[4.0,2.0],[6.0,2.0],[10.0,2.0],[12.0,2.0],[14.0,2.0],[20.0,0],[6.0,4.0],[4.0,4.0],[10.0,4.0],[8.0,4.0],[1.0,-2.0],[1.0,-4.0],[1.0,-6.0]]],["Anti-reflective (HMC)","sv",0,"",[[-6.0,-2.0],[-8.0,-2.0],[-10.0,-2.0],[-12.0,-2.0],[-14.0,-2.0],[-16.0,-2.0],[-18.0,-2.0],[-20.0,-2.0],[-6.0,-4.0],[-8.0,-4.0],[-10.0,-4.0],[-12.0,-4.0],[-14.0,-4.0],[-16.0,-4.0],[-18.0,-4.0],[-20.0,-4.0],[-6.0,-6.0],[-8.0,-6.0],[-10.0,-6.0],[2.0,0],[0,2.0],[4.0,2.0],[6.0,2.0],[10.0,2.0],[6.0,4.0],[4.0,4.0],[1.0,-2.0],[1.0,-4.0],[1.0,-6.0]]],["Bluecut green coat","sv",0,"b",[[-6.0,-2.0],[-8.0,-2.0],[-10.0,-2.0],[-12.0,-2.0],[-14.0,-2.0],[-16.0,-2.0],[-18.0,-2.0],[-20.0,-2.0],[-6.0,-4.0],[-8.0,-4.0],[-10.0,-4.0],[-6.0,-6.0],[-8.0,-6.0],[-10.0,-6.0],[2.0,0],[0,2.0],[-25.0,0],[-22.0,0],[-23.0,0],[-24.0,0],[4.0,2.0],[4.0,4.0],[1.0,-2.0],[1.0,-4.0],[1.0,-6.0]]],["Bluecut blue coat","sv",0,"b",[[-6.0,-2.0],[-8.0,-2.0],[-10.0,-2.0],[-6.0,-4.0],[-8.0,-4.0],[-10.0,-4.0],[2.0,0],[0,2.0],[4.0,2.0],[1.0,-2.0],[1.0,-4.0],[1.0,-6.0]]],["Photogrey hard coat","sv",0,"p",[[-6.0,-2.0],[-8.0,-2.0],[-10.0,-2.0],[2.0,0],[0,2.0],[4.0,2.0],[1.0,-2.0],[1.0,-4.0]]],["Photogrey HMC","sv",0,"p",[[-6.0,-2.0],[-8.0,-2.0],[-6.0,-4.0],[2.0,0],[0,2.0],[4.0,2.0],[1.0,-2.0],[1.0,-4.0]]],["Photogrey bluecut green","sv",0,"pb",[[-6.0,-2.0],[-6.0,-4.0],[2.0,0],[0,2.0],[1.0,-2.0]]],["Photogrey bluecut blue","sv",0,"pb",[[-6.0,-2.0],[-6.0,-4.0],[2.0,0],[0,2.0],[1.0,-2.0]]],["Poly HMC green","sv",1.59,"y",[[-6.0,-2.0],[-8.0,-2.0],[2.0,0],[0,2.0],[4.0,2.0],[-6.0,-4.0],[1.0,-2.0],[1.0,-4.0]]],["Poly bluecut green","sv",1.59,"yb",[[-6.0,-2.0],[-8.0,-2.0],[2.0,0],[0,2.0],[4.0,2.0],[-6.0,-4.0],[1.0,-2.0],[1.0,-4.0]]],["Poly bluecut blue","sv",1.59,"yb",[[-6.0,-2.0],[-8.0,-2.0],[2.0,0],[0,2.0],[4.0,2.0],[-6.0,-4.0],[1.0,-2.0],[1.0,-4.0]]],["O2 poly dual coat","sv",1.59,"yb",[[-6.0,-2.0],[-8.0,-2.0],[2.0,0],[0,2.0],[4.0,2.0],[-6.0,-4.0]]],["O2 single vision","sv",1.56,"b",[[-6.0,-2.0],[2.0,0],[-6.0,-4.0],[-8.0,-2.0],[4.0,2.0],[1.0,-2.0],[1.0,-4.0]]],["Mari Blue","sv",1.56,"b",[[-6.0,-2.0],[-8.0,-2.0],[2.0,0],[0,2.0],[4.0,2.0],[-6.0,-4.0],[1.0,-2.0],[1.0,-4.0]]],["DriveX night drive","sv",1.56,"db",[[-6.0,-2.0],[-6.0,-4.0],[2.0,0],[0,2.0],[4.0,2.0]]],["Photogrey DriveX","sv",1.56,"dbp",[[-6.0,-2.0],[-6.0,-4.0],[2.0,0],[0,2.0],[4.0,2.0]]],["Ash photogrey DriveX MR-8","sv",1.6,"dbp",[[-6.0,-2.0],[-6.0,-4.0]]],["O2 photogrey","sv",1.56,"pb",[[-6.0,-2.0],[-6.0,-4.0]]],["Hard coat KT","kt",0,"",[[3.0,0],[-2.0,0],[-3.0,0],[-4.0,0],[-5.0,0],[-6.0,0],[4.0,0],[5.0,0],[6.0,0],[0,2.0],[0,-2.0],[0,2.0],[0,-2.0],[0,3.0],[0,-3.0],[0,4.0],[0,-4.0],[0,2.0],[0,-2.0],[0,3.0],[0,-3.0],[2.0,1.0],[2.0,2.0],[3.0,1.0],[3.0,2.0],[-2.0,-1.0],[-2.0,-2.0],[-4.0,-1.0],[-3.0,-2.0],[-3.0,-2.0],[-2.0,-1.0],[-2.0,-2.0],[2.0,1.0],[2.0,2.0],[1.0,-2.0],[1.0,-3.0],[1.0,-4.0]]],["Photogrey KT","kt",0,"p",[[3.0,0],[-2.0,0],[-3.0,0],[-4.0,0],[-5.0,0],[-6.0,0],[4.0,0],[5.0,0],[6.0,0],[0,2.0],[0,-2.0],[0,2.0],[0,-2.0],[0,3.0],[0,-3.0],[0,4.0],[0,-4.0],[0,2.0],[0,-2.0],[0,3.0],[0,-3.0],[2.0,1.0],[2.0,2.0],[3.0,1.0],[3.0,2.0],[-2.0,-1.0],[-2.0,-2.0],[-2.0,-1.0],[-2.0,-2.0],[2.0,1.0],[1.0,-2.0],[1.0,-3.0]]],["Photogrey HMC KT","kt",0,"p",[[3.0,0],[-2.0,0],[-3.0,0],[0,2.0],[0,-2.0],[0,2.0],[0,-2.0],[2.0,1.0]]],["Photogrey bluecut KT","kt",0,"pb",[[3.0,0],[-2.0,0],[-3.0,0],[0,2.0],[0,-2.0],[0,2.0],[0,-2.0],[0,3.0],[0,-3.0],[0,2.0],[0,-2.0],[2.0,1.0],[2.0,2.0],[-2.0,-1.0]]],["Poly bluecut KT","kt",1.59,"yb",[[3.0,0],[-2.0,0],[0,2],[0,-2],[0,2],[0,-2],[3.0,0],[-2.0,0]]],["Bluecut KT","kt",0,"b",[[3.0,0],[-2.0,0],[-3.0,0],[-4.0,0],[-5.0,0],[-6.0,0],[4.0,0],[5.0,0],[6.0,0],[0,2.0],[0,-2.0],[0,2.0],[0,-2.0],[0,3.0],[0,-3.0],[0,4.0],[0,-4.0],[0,2.0],[0,-2.0],[0,3.0],[0,-3.0],[2.0,1.0],[2.0,2.0],[3.0,1.0],[3.0,2.0],[-2.0,-1.0],[-2.0,-2.0],[-2.0,-1.0],[-2.0,-2.0],[2.0,1.0],[2.0,2.0],[1.0,-2.0],[1.0,-3.0]]],["Bluecut blue coat KT","kt",0,"b",[[3.0,0],[-2.0,0],[-3.0,0],[-4.0,0],[-5.0,0],[4.0,0],[5.0,0],[6.0,0],[0,2.0],[0,-2.0],[0,2.0],[0,-2.0],[0,3.0],[0,-3.0],[0,2.0],[0,-2.0],[0,3.0],[0,-3.0],[2.0,1.0],[2.0,2.0],[3.0,1.0],[-2.0,-1.0],[-2.0,-2.0],[-3.0,-2.0],[-2.0,-1.0],[-2.0,-2.0],[2.0,1.0],[2.0,2.0],[1.0,-2.0],[1.0,-3.0]]],["Hard coat progressive","pr",0,"",[[3.0,0],[-2.0,0],[-3.0,0],[-4.0,0],[0,2],[0,-2],[0,2],[0,-2],[2.0,1.0]]],["HMC progressive","pr",0,"",[[3.0,0],[-2.0,0],[-3.0,0],[-4.0,0],[0,2],[0,-2],[0,2],[0,-2],[2.0,1.0]]],["Photogrey progressive","pr",0,"p",[[3.0,0],[-2.0,0],[-3.0,0],[0,2],[0,-2],[0,2],[0,-2],[2.0,1.0]]],["Photogrey HMC progressive","pr",0,"p",[[3.0,0],[-2.0,0],[-3.0,0],[0,2],[0,-2],[0,2],[0,-2],[2.0,1.0]]],["Photogrey bluecut progressive","pr",0,"pb",[[3.0,0],[-2.0,0],[-3.0,0],[0,2],[0,-2],[0,2],[0,-2],[2.0,1.0]]],["Bluecut progressive","pr",0,"b",[[3.0,0],[4.0,0],[5.0,0],[6.0,0],[-2.0,0],[-3.0,0],[-4.0,0],[-5.0,0],[-6.0,0],[0,2],[0,-2],[0,2],[0,-2],[2.0,1.0],[3.0,1.0],[2.0,2.0],[-2.0,-1.0],[2.0,1.0],[-2.0,-2.0]]],["Bluecut blue coat progressive","pr",0,"b",[[3.0,0],[4.0,0],[5.0,0],[6.0,0],[-2.0,0],[-3.0,0],[-4.0,0],[-5.0,0],[-6.0,0],[0,2],[0,-2],[0,2],[0,-2],[2.0,1.0],[3.0,1.0],[2.0,2.0],[-2.0,-1.0],[-2.0,-2.0],[3.0,0],[-2.0,0],[0,2],[0,-2],[0,2],[0,-2],[2.0,1.0],[-2.0,-1.0]]],["Poly bluecut progressive","pr",1.59,"yb",[[3.0,0],[-2.0,0],[-3.0,0],[0,2],[0,-2],[0,2],[0,-2]]],["Poly bluecut blue progressive","pr",1.59,"yb",[[3.0,0],[-2.0,0],[-3.0,0],[0,2],[0,-2],[0,2],[0,-2]]],["Verso Advanced Hard coat","pr",1.56,"",[[3,0],[-3,0],[0,2],[0,-2],[2,1],[-2,-1]]],["Verso Advanced HMC","pr",1.56,"",[[3,0],[-3,0],[0,2],[0,-2],[2,1],[-2,-1]]],["Verso Advanced DriveX","pr",1.56,"db",[[3,0],[-3,0],[0,2],[0,-2],[2,1],[-2,-1]]],["Verso Advanced photogrey HC","pr",1.56,"p",[[3,0],[-3,0],[0,2],[0,-2],[2,1],[-2,-1]]],["Verso Advanced photogrey HMC","pr",1.56,"p",[[3,0],[-3,0],[0,2],[0,-2],[2,1],[-2,-1]]],["Verso Advanced photogrey DriveX","pr",1.56,"pdb",[[3,0],[-3,0],[0,2],[0,-2],[2,1],[-2,-1]]],["Verso Advanced MR-8 DriveX","pr",1.6,"db",[[3,0],[-3,0],[0,2],[0,-2],[2,1],[-2,-1]]],["Verso Advanced MR-8 green coat","pr",1.6,"",[[3,0],[-3,0],[0,2],[0,-2],[2,1],[-2,-1]]],["SightX myopia control","sv",0,"m",[[-8,-2],[-8,-4]]]];
+// catalogue lenses: [name,type,index,flags,[[sph,cyl,price]],note]
+const T=' + tax',CAT=[
+['Durato Aspheric HC','sv',1.56,'',[[-6,-2,400],[-8,-2,400],[-6,-4,550],[4,2,400],[1.75,-2,400],[3.75,-4,550]]],
+['Durato Aspheric HMC','sv',1.56,'',[[-6,-2,550],[-8,-2,550],[-6,-4,700],[4,2,550],[1.75,-2,550],[3.75,-4,700]]],
+['Durato photochromic HC','sv',1.56,'p',[[-8,-2,850],[-10,-2,1500],[-6,-4,1200],[1.75,-2,850]]],
+['Durato Poly bluecut green','sv',1.59,'yb',[[-6,-2,950],[-6,-4,1800],[2,1,950],[1.75,-2,950]]],
+['Durato Shield 1.61 bluecut','sv',1.61,'b',[[-8,-2,1000],[-10,-2,1100],[-6,-4,1400],[-8,-4,1600],[4,2,1000]]],
+['Durato DriveX MR-8','sv',1.6,'db',[[-8,-2,3000],[-10,-2,3200],[-6,-4,3200],[3,2,3000],[1.75,-2,3000]]],
+['Enterprise Durato EyeGuard bluecut Preventive Blue','sv',1.56,'b',[[-6, -2, 1200], [-8, -2, 1200], [-6, -4, 1800], [3, 2, 1200], [1.75, -2, 1200], [3.75, -4, 1800]]],
+['Enterprise Durato EyeGuard bluecut Dual Coat','sv',1.56,'b',[[-6, -2, 1150], [-8, -2, 1150], [-6, -4, 1750], [3, 2, 1150], [1.75, -2, 1150], [3.75, -4, 1750]]],
+['Enterprise Durato EyeGuard bluecut Aquacoat','sv',1.56,'b',[[-6, -2, 1100], [-8, -2, 1100], [-6, -4, 1700], [3, 2, 1100], [1.75, -2, 1100], [3.75, -4, 1700]]],
+['Enterprise Durato EyeGuard MR-8 bluecut Blue/Green','sv',1.6,'b',[[-6,-2,1600],[-8,-2,1600],[-10,-2,1600],[-6,-4,2100],[-8,-4,2100]]],
+['Enterprise Durato EyeGuard MR-7 bluecut Green','sv',1.67,'b',[[-10,-2,3000],[-12,-2,3500],[-15,0,3500],[-10,-4,4200]]],
+['Enterprise Durato EyeGuard MR-7 bluecut Sky Coat','sv',1.67,'b',[[-10,-2,3100],[-12,-2,3600],[-15,0,3600],[-10,-4,4300]]],
+['Ash Thinex 74 bluecut','sv',1.74,'b',[[-12,-2,7000],[-15,0,7000],[-10,-4,9000],[-20,-4,12500]],T],
+['Durato clear KT HC','kt',1.56,'',[[3,0,450],[-3,0,500],[-6,0,800],[0,2,550],[0,-2,550],[2,1,600],[-2,-1,650]]],
+['Durato bluecut KT','kt',1.56,'b',[[3,0,750],[-2,0,1000],[-5,0,1300],[0,2,850],[0,-2,850]]],
+['Durato clear progressive HC','pr',1.56,'',[[3,0,1000],[-2,0,1100],[-3,0,1200],[0,2,1100],[0,-2,1100]]],
+['Durato bluecut progressive','pr',1.56,'b',[[3,0,1800],[-2,0,2200]]],
+['Ash Digi-XL MR-8 bluecut progressive','pr',1.61,'b',[[3,0,4500],[-2,0,4500],[0,2,5000],[0,-2,5000],[2,1,5500]],T],
+['SightX Myocure myopia control','sv',1.59,'m',[[-10,-2],[-10,-4]]]];
+const $=i=>document.getElementById(i);
+function fill(id,a,b){for(let v=a;v<=b;v+=.25){const t=v>0?'+'+v.toFixed(2):v.toFixed(2);$(id).add(new Option(t,v,v===0,v===0))}}
+['rs','ls'].forEach(i=>fill(i,-20,12));['rc','lc'].forEach(i=>fill(i,-6,6));fill('add',0,3.5);
+let type='sv';const need=new Set();
+function chips(box,list,single){list.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.setAttribute('aria-pressed',single&&k===type);
+b.onclick=()=>{if(single){type=k;[...$(box).children].forEach(c=>c.setAttribute('aria-pressed',c===b))}else{need.has(k)?need.delete(k):need.add(k);b.setAttribute('aria-pressed',need.has(k))}$('out').textContent=''};$(box).append(b)})}
+chips('type',[['sv','Single vision'],['kt','Bifocal (KT)'],['pr','Progressive']],1);
+chips('need',[['b','Bluecut'],['p','Photogrey'],['8','MR-8 (1.6)'],['y','Poly (unbreakable)'],['d','Night driving'],['m','Myopia control']]);
+document.querySelector('main').addEventListener('change',()=>$('out').textContent='');
+const within=(x,L)=>x>=Math.min(0,L)&&x<=Math.max(0,L);
+function fit(e,r){const flip=(r[1]>0&&e.c<0)||(r[1]<=0&&e.c>0),s=flip?e.s+e.c:e.s,c=flip?-e.c:e.c;return within(s,r[0])&&within(c,r[1])}
+function el(t,text,cls){const x=document.createElement(t);x.textContent=text;if(cls)x.className=cls;return x}
+const num=v=>v>0?'+'+v.toFixed(2):v.toFixed(2);
+$('go').onclick=()=>{const o=$('out');o.textContent='';
+const eyes=['r','l'].map(p=>({s:+$(p+'s').value,c:+$(p+'c').value,a:$(p+'a').value.trim()}));
+const add=+$('add').value,age=+$('age').value,say=t=>o.append(el('p',t,'tag'));
+if(eyes.some(e=>e.c&&!(e.a!==''&&+e.a>=0&&+e.a<=180)))return say('Enter the axis (0 to 180) for each eye that has CYL.');
+if(type!=='sv'&&!add)return say('Choose the ADD power for bifocal or progressive lenses.');
+if(type==='sv'&&add)say('You chose an ADD power. For distance and reading in one lens, pick bifocal or progressive.');
+if(need.has('m')&&!(age&&age<=18&&type==='sv'&&eyes.every(e=>e.s<=0&&e.s+e.c<=0)&&eyes.some(e=>e.s<0)))return say('Myopia control lenses are for children and teenagers with minus power, in single vision. Enter the age, and check with your eye doctor.');
+const ok=l=>l[1]===type&&(type==='sv'||(add>=1&&add<=3))&&(need.has('m')||!l[3].includes('m'))&&[...need].every(n=>n==='8'?l[2]===1.6||l[2]===1.61&&l[0].includes('MR-8'):l[3].includes(n));
+const found=[];
+STOCK.filter(ok).forEach(l=>{if(eyes.every(e=>l[4].some(r=>fit(e,r))))found.push({l,when:'In stock'})});
+CAT.filter(ok).forEach(l=>{const p=eyes.map(e=>l[4].filter(r=>fit(e,r)));if(p.every(x=>x.length)){const c=p.map(x=>Math.min(...x.map(r=>r[2]||1e9)));found.push({l,when:'One-day order',price:c[0]<1e9&&c[1]<1e9?Math.max(...c):0})}});
+const m=Math.max(...eyes.map(e=>Math.max(Math.abs(e.s),Math.abs(e.s+e.c)))),want=m<=4?1.56:m<=6?1.6:m<=8?1.67:1.74;
+const gap=f=>f.l[2]?Math.abs(f.l[2]-want):m>4?.2:0;
+found.sort((a,b)=>gap(a)-gap(b)||(a.when>b.when)-(a.when<b.when));
+o.append(el('h2',found.length?'Suggested for you':'No ready lens matches'));
+if(m>4)o.append(el('p','For your power, a thinner lens (index '+want+') will look and feel better.'));
+if(type!=='sv'&&eyes.some(e=>e.c))o.append(el('p','We will confirm that your axis is available.'));
+const card=(name,info,when,price,note)=>{const a=el('article','');a.append(el('b',name),el('p',info),el('div',when,'tag'));
+const row=el('div','','row'),pb=el('button','Show price'),w=el('a','Enquire on WhatsApp','wa');
+pb.onclick=()=>pb.textContent=price?'₹'+price.toLocaleString('en-IN')+' per pair'+(note||'')+', lens only':'Ask us on WhatsApp';
+const line=(n,e)=>n+': SPH '+num(e.s)+' CYL '+num(e.c)+' AXIS '+(e.c?e.a:'-')+(add?' ADD '+num(add):'');
+w.href='https://wa.me/917702305694?text='+encodeURIComponent(['Hello Pavan Opticals, I would like to enquire about: '+name+' ('+when+')',line('Right eye',eyes[0]),line('Left eye',eyes[1]),age?'Age: '+age:''].join('\n'));
+w.target='_blank';w.rel='noopener';row.append(pb,w);a.append(row);o.append(a)};
+const show=f=>card(f.l[0],(f.l[2]?'Index '+f.l[2]:'Standard index')+(f.l[3].includes('b')?', filters some blue light':'')+(f.l[3].includes('p')?', darkens in sunlight':''),f.when,f.price,f.l[5]);
+found.slice(0,4).forEach(show);
+if(found.length>4){const b=el('button','Show '+(found.length-4)+' more','go');b.onclick=()=>{b.remove();found.slice(4).forEach(show)};o.append(b)}
+card('Made-to-order (RX) lens','Made for your exact power and needs.','2–3 working days',0);
+};
+</script></body></html>
